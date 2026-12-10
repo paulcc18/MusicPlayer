@@ -51,7 +51,7 @@ text
 
 ## 👥 Team Members
 
-1. ---
+1. Paul Cumbal
 2. ---
 3. ---
 4. ---
