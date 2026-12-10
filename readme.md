@@ -50,5 +50,5 @@ text
 
 1. Paul Cumbal
 2. Cristian Espinosa
-3. ---
+3. Carlos Chiluisa
 4. Gabriela Chuquimarca
