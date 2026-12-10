@@ -160,7 +160,7 @@ playBtn.addEventListener('click', () => {
   }
 });
 
-// Change song
+// Change song.,
 prevBtn.addEventListener('click', prevSong);
 nextBtn.addEventListener('click', nextSong);
 
