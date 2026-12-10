@@ -71,7 +71,7 @@ function nextSong() {
   playSong();
 }
 
-// Update progress bar....
+// Update progress bar......
 function updateProgress(e) {
   const { duration, currentTime } = e.srcElement;
   const progressPercent = (currentTime / duration) * 100;
