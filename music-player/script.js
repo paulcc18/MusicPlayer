@@ -27,7 +27,7 @@ function loadSong(song) {
   cover.src = `images/${song}.jpg`;
 }
 
-// Play song
+// Play song.
 function playSong() {
   musicContainer.classList.add('play');
   playBtn.querySelector('i.fas').classList.remove('fa-play');
