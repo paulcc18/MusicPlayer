@@ -1,6 +1,3 @@
-Aquí tienes el README completo en inglés, con la sección 👥 Team Members agregada al final y espacio para los cuatro integrantes.
-
-Redacción
 
 # 🎵 Music Player with Algorithm Analysis
 
@@ -52,6 +49,6 @@ text
 ## 👥 Team Members
 
 1. Paul Cumbal
-2. ---
+2. Cristian Espinosa
 3. ---
 4. ---
