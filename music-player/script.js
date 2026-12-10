@@ -17,7 +17,7 @@ const songs = ['hey', 'summer', 'ukulele'];
 // Keep track of song
 let songIndex = 2;
 
-// Initially load song details into DOM
+// .Initially load song details into DOM
 loadSong(songs[songIndex]);
 
 // Update song details
@@ -36,7 +36,7 @@ function playSong() {
   audio.play();
 }
 
-// Pause song
+// Pause song.
 function pauseSong() {
   musicContainer.classList.remove('play');
   playBtn.querySelector('i.fas').classList.add('fa-play');
