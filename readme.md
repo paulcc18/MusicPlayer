@@ -1,32 +1,43 @@
-# 20+ Web Projects With Vanilla JavaScript
+# 🎵 Music Player with Algorithm Analysis
 
-This is the main repository for all of the projects in the course.
+Practical implementation of algorithm design and analysis fundamentals integrated into a functional web music player (HTML5, CSS3, and JavaScript).
 
-- [Course Link](https://www.traversymedia.com/20-Vanilla-JavaScript-Projects)
-- [Get Course On Udemy](https://www.udemy.com/course/web-projects-with-vanilla-javascript/?referralCode=F9B7C7FED834F91ADE75)
+This project replaces native language methods with custom implementations from scratch to manage playlists, compute statistics, and empirically measure computational efficiency in real time.
 
-|  #  |            Project             | Live Demo |
-| :-: | :----------------------------: | :-------: |
-| 01  |       [Form Validator](https://github.com/bradtraversy/vanillawebprojects/tree/master/form-validator)       | [Live Demo](https://vanillawebprojects.com/projects/form-validator/)  |
-| 02  |     [Movie Seat Booking](https://github.com/bradtraversy/vanillawebprojects/tree/master/movie-seat-booking)    | [Live Demo](https://vanillawebprojects.com/projects/movie-seat-booking/)  |
-| 03  |    [Custom Video Player](https://github.com/bradtraversy/vanillawebprojects/tree/master/custom-video-player)     | [Live Demo](https://vanillawebprojects.com/projects/custom-video-player/)  |
-| 04  |  [Exchange Rate Calculator](https://github.com/bradtraversy/vanillawebprojects/tree/master/exchange-rate)  | [Live Demo](https://vanillawebprojects.com/projects/exchange-rate/)  |
-| 05  | [DOM Array Methods Project](https://github.com/bradtraversy/vanillawebprojects/tree/master/dom-array-methods)  | [Live Demo](https://vanillawebprojects.com/projects/dom-array-methods/)  |
-| 06  |    [Menu Slider & Modal](https://github.com/bradtraversy/vanillawebprojects/tree/master/modal-menu-slider)    | [Live Demo](https://vanillawebprojects.com/projects/modal-menu-slider/)  |
-| 07  |        [Hangman Game](https://github.com/bradtraversy/vanillawebprojects/tree/master/hangman)       | [Live Demo](https://vanillawebprojects.com/projects/hangman/)  |
-| 08  |       [Mealfinder App](https://github.com/bradtraversy/vanillawebprojects/tree/master/meal-finder)      | [Live Demo](https://vanillawebprojects.com/projects/meal-finder/)  |
-| 09  |      [Expense Tracker](https://github.com/bradtraversy/vanillawebprojects/tree/master/expense-tracker)       | [Live Demo](https://vanillawebprojects.com/projects/expense-tracker/)  |
-| 10  |        [Music Player](https://github.com/bradtraversy/vanillawebprojects/tree/master/music-player)       | [Live Demo](https://vanillawebprojects.com/projects/music-player/)  |
-| 11  |     [Infinite Scrolling](https://github.com/bradtraversy/vanillawebprojects/tree/master/infinite_scroll_blog)     | [Live Demo](https://vanillawebprojects.com/projects/infinite_scroll_blog/)  |
-| 12  |        [Typing Game](https://github.com/bradtraversy/vanillawebprojects/tree/master/typing-game)     | [Live Demo](https://vanillawebprojects.com/projects/typing-game/)  |
-| 13  |     [Speech Text Reader](https://github.com/bradtraversy/vanillawebprojects/tree/master/speech-text-reader)    | [Live Demo](https://vanillawebprojects.com/projects/speech-text-reader/)  |
-| 14  |        [Memory Cards](https://github.com/bradtraversy/vanillawebprojects/tree/master/memory-cards)     | [Live Demo](https://vanillawebprojects.com/projects/memory-cards/)  |
-| 15  |      [LyricsSearch App](https://github.com/bradtraversy/vanillawebprojects/tree/master/lyrics-search)     | [Live Demo](https://vanillawebprojects.com/projects/lyrics-search/)  |
-| 16  |        [Relaxer App](https://github.com/bradtraversy/vanillawebprojects/tree/master/relaxer-app)       | [Live Demo](https://vanillawebprojects.com/projects//relaxer-app/)  |
-| 17  |       [Breakout Game](https://github.com/bradtraversy/vanillawebprojects/tree/master/breakout-game)       | [Live Demo](https://vanillawebprojects.com/projects/breakout-game/)  |
-| 18  |     [New Year Countdown](https://github.com/bradtraversy/vanillawebprojects/tree/master/new-year-countdown)   | [Live Demo](https://vanillawebprojects.com/projects/new-year-countdown/)  |
-| 19  | [Speak Number Guessing Game](https://github.com/bradtraversy/vanillawebprojects/tree/master/speak-number-guess) | [Live Demo](https://vanillawebprojects.com/projects/speak-number-guess/)  |
-| 20  | [Product Filtering UI](https://github.com/bradtraversy/vanillawebprojects/tree/master/product-filtering) | [Live Demo](https://vanillawebprojects.com/projects/product-filtering/)  |
+---
 
+## 🎯 Academic Objectives & Implemented Topics
 
-NOTE ON PULL REQUESTS: All of these projects are part of the course. While I do appreciate people trying to make some things prettier or adding new features, we are only accepting pull requests and looking at issues for bug fixes so that the code stays inline with the course
+1. **Sorting Algorithms (`Bubble Sort`)**
+   * **Application:** Dynamic sorting of the playback queue by track title (A–Z), duration, or play count.
+   * **Implementation:** Optimized version featuring an early-exit swap flag (`swapped`) to achieve linear time complexity in the best-case scenario.
+
+2. **Recursion vs. Iteration**
+   * **Application:** Calculating total playlist duration and performing sequential track searches within the catalog.
+   * **Implementation:** Dual implementation of each routine (iterative approach using `for`/`while` loops vs. recursive approach with base case and recursive step) to contrast code clarity and Call Stack memory usage.
+
+3. **Algorithmic Complexity (Asymptotic Big-$O$ Notation)**
+   * **Application:** Live telemetry and performance metrics panel built into the UI and browser console.
+   * **Implementation:** Code instrumentation with elementary operation counters (comparisons and swaps) and execution timers (`performance.now()`) to validate theoretical complexity against empirical behavior.
+
+---
+
+## 📊 Computational Complexity Summary
+
+| Feature | Algorithm / Approach | Time (Best Case) | Time (Worst Case) | Auxiliary Space |
+| :--- | :--- | :---: | :---: | :---: |
+| **Sort Playlist** | Bubble Sort (Optimized) | $O(n)$ | $O(n^2)$ | $O(1)$ |
+| **Total Duration** | Iterative (`for`) | $O(n)$ | $O(n)$ | $O(1)$ |
+| **Total Duration** | Recursive | $O(n)$ | $O(n)$ | $O(n)$ |
+| **Track Search** | Linear (Iterative / Recursive) | $O(1)$ | $O(n)$ | $O(1)$ / $O(n)$ |
+
+---
+
+## 📂 Project Structure
+
+```text
+├── index.html          # Player interface structure and metrics dashboard
+├── style.css           # Visual styling and responsive layout
+├── script.js           # HTML5 Audio controller (Play, Pause, Next, Prev, progress bar)
+├── algoritmos.js       # Core module with custom algorithm implementations and counters
+└── assets/             # Audio files (.mp3) and album cover artwork
