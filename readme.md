@@ -1,3 +1,7 @@
+Aquí tienes el README completo en inglés, con la sección 👥 Team Members agregada al final y espacio para los cuatro integrantes.
+
+Redacción
+
 # 🎵 Music Player with Algorithm Analysis
 
 Practical implementation of algorithm design and analysis fundamentals integrated into a functional web music player (HTML5, CSS3, and JavaScript).
@@ -8,24 +12,22 @@ This project replaces native language methods with custom implementations from s
 
 ## 🎯 Academic Objectives & Implemented Topics
 
-1. **Sorting Algorithms (`Bubble Sort`)**
-   * **Application:** Dynamic sorting of the playback queue by track title (A–Z), duration, or play count.
-   * **Implementation:** Optimized version featuring an early-exit swap flag (`swapped`) to achieve linear time complexity in the best-case scenario.
-
+1. **Sorting Algorithms (****`Bubble Sort`****)**
+   - **Application:** Dynamic sorting of the playback queue by track title (A–Z), duration, or play count.
+   - **Implementation:** Optimized version featuring an early-exit swap flag (`swapped`) to achieve linear time complexity in the best-case scenario.
 2. **Recursion vs. Iteration**
-   * **Application:** Calculating total playlist duration and performing sequential track searches within the catalog.
-   * **Implementation:** Dual implementation of each routine (iterative approach using `for`/`while` loops vs. recursive approach with base case and recursive step) to contrast code clarity and Call Stack memory usage.
-
-3. **Algorithmic Complexity (Asymptotic Big-$O$ Notation)**
-   * **Application:** Live telemetry and performance metrics panel built into the UI and browser console.
-   * **Implementation:** Code instrumentation with elementary operation counters (comparisons and swaps) and execution timers (`performance.now()`) to validate theoretical complexity against empirical behavior.
+   - **Application:** Calculating total playlist duration and performing sequential track searches within the catalog.
+   - **Implementation:** Dual implementation of each routine (iterative approach using `for`/`while` loops vs. recursive approach with base case and recursive step) to contrast code clarity and Call Stack memory usage.
+3. **Algorithmic Complexity (Asymptotic Big-****$O$****Notation)**
+   - **Application:** Live telemetry and performance metrics panel built into the UI and browser console.
+   - **Implementation:** Code instrumentation with elementary operation counters (comparisons and swaps) and execution timers (`performance.now()`) to validate theoretical complexity against empirical behavior.
 
 ---
 
 ## 📊 Computational Complexity Summary
 
 | Feature | Algorithm / Approach | Time (Best Case) | Time (Worst Case) | Auxiliary Space |
-| :--- | :--- | :---: | :---: | :---: |
+| --- | --- | --- | --- | --- |
 | **Sort Playlist** | Bubble Sort (Optimized) | $O(n)$ | $O(n^2)$ | $O(1)$ |
 | **Total Duration** | Iterative (`for`) | $O(n)$ | $O(n)$ | $O(1)$ |
 | **Total Duration** | Recursive | $O(n)$ | $O(n)$ | $O(n)$ |
@@ -35,9 +37,21 @@ This project replaces native language methods with custom implementations from s
 
 ## 📂 Project Structure
 
+text
+
 ```text
 ├── index.html          # Player interface structure and metrics dashboard
 ├── style.css           # Visual styling and responsive layout
 ├── script.js           # HTML5 Audio controller (Play, Pause, Next, Prev, progress bar)
 ├── algoritmos.js       # Core module with custom algorithm implementations and counters
 └── assets/             # Audio files (.mp3) and album cover artwork
+```
+
+---
+
+## 👥 Team Members
+
+1. ---
+2. ---
+3. ---
+4. ---
