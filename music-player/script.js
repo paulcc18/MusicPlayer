@@ -1,177 +1,79 @@
-const musicContainer = document.getElementById('music-container');
-const playBtn = document.getElementById('play');
-const prevBtn = document.getElementById('prev');
-const nextBtn = document.getElementById('next');
+const $ = (id) => document.getElementById(id);
+const audio = $('audio'), card = $('music-container');
 
-const audio = document.getElementById('audio');
-const progress = document.getElementById('progress');
-const progressContainer = document.getElementById('progress-container');
-const title = document.getElementById('title');
-const cover = document.getElementById('cover');
-const currTime = document.querySelector('#currTime');
-const durTime = document.querySelector('#durTime');
+const songs = ['hey', 'summer', 'ukulele'].map((titulo) => ({ titulo, duracion: 0, reproducciones: 0 }));
+let current = songs[2];
+let contada = false;
 
-const songs = ['hey JUDE ', '500 days on summer', 'ukulele'];
+const formato = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-// Keep track of song
-let songIndex = 2;
-
-// .Initially load song details into DOM
-loadSong(songs[songIndex]);
-
-// Update song details
-function loadSong(song) {
-  title.innerText = song;
-  audio.src = `music/${song}.mp3`;
-  cover.src = `images/${song}.jpg`;
+function pintarLista() {
+  $('list').innerHTML = '';
+  const texto = $('search').value.trim().toLowerCase();
+  $('total').textContent = `${songs.length} canciones, ${formato(totalRecursivo(songs))} en total`;
+  for (const song of songs) {
+    if (!song.titulo.toLowerCase().includes(texto)) continue;
+    const li = document.createElement('li');
+    li.className = song === current ? 'active' : '';
+    li.tabIndex = 0;
+    li.textContent = `${song.titulo} · ${formato(song.duracion)} · reproducciones: ${song.reproducciones}`;
+    li.onclick = () => { load(song); audio.play(); };
+    li.onkeydown = (e) => { if (e.key === 'Enter') li.click(); };
+    $('list').appendChild(li);
+  }
 }
 
-// Play song.,,,,,
-function playSong() {
-  musicContainer.classList.add('play');
-  playBtn.querySelector('i.fas').classList.remove('fa-play');
-  playBtn.querySelector('i.fas').classList.add('fa-pause');
+function load(song) {
+  current = song;
+  contada = false;
+  $('title').textContent = song.titulo;
+  $('cover').src = `images/${song.titulo}.jpg`;
+  audio.src = `music/${song.titulo}.mp3`;
+  pintarLista();
+}
 
+function setPlaying(on) {
+  card.classList.toggle('play', on);
+  $('play').querySelector('i').className = on ? 'fas fa-pause' : 'fas fa-play';
+}
+
+function cambiar(paso) {
+  const i = buscarIterativo(songs, current.titulo);
+  load(songs[(i + paso + songs.length) % songs.length]);
   audio.play();
 }
 
-// Pause song.
-function pauseSong() {
-  musicContainer.classList.remove('play');
-  playBtn.querySelector('i.fas').classList.add('fa-play');
-  playBtn.querySelector('i.fas').classList.remove('fa-pause');
-
-  audio.pause();
-}
-
-// Previous song
-function prevSong() {
-  songIndex--;
-
-  if (songIndex < 0) {
-    songIndex = songs.length - 1;
-  }
-
-  loadSong(songs[songIndex]);
-
-  playSong();
-}
-
-// Next song
-function nextSong() {
-  songIndex++;
-
-  if (songIndex > songs.length - 1) {
-    songIndex = 0;
-  }
-
-  loadSong(songs[songIndex]);
-
-  playSong();
-}
-
-// Update progress bar......
-function updateProgress(e) {
-  const { duration, currentTime } = e.srcElement;
-  const progressPercent = (currentTime / duration) * 100;
-  progress.style.width = `${progressPercent}%`;
-}
-
-// Set progress bar
-function setProgress(e) {
-  const width = this.clientWidth;
-  const clickX = e.offsetX;
-  const duration = audio.duration;
-
-  audio.currentTime = (clickX / width) * duration;
-}
-
-//get duration & currentTime for Time of song
-function DurTime (e) {
-	const {duration,currentTime} = e.srcElement;
-	var sec;
-	var sec_d;
-
-	// define minutes currentTime
-	let min = (currentTime==null)? 0:
-	 Math.floor(currentTime/60);
-	 min = min <10 ? '0'+min:min;
-
-	// define seconds currentTime
-	function get_sec (x) {
-		if(Math.floor(x) >= 60){
-			
-			for (var i = 1; i<=60; i++){
-				if(Math.floor(x)>=(60*i) && Math.floor(x)<(60*(i+1))) {
-					sec = Math.floor(x) - (60*i);
-					sec = sec <10 ? '0'+sec:sec;
-				}
-			}
-		}else{
-		 	sec = Math.floor(x);
-		 	sec = sec <10 ? '0'+sec:sec;
-		 }
-	} 
-
-	get_sec (currentTime,sec);
-
-	// change currentTime DOM
-	currTime.innerHTML = min +':'+ sec;
-
-	// define minutes duration
-	let min_d = (isNaN(duration) === true)? '0':
-		Math.floor(duration/60);
-	 min_d = min_d <10 ? '0'+min_d:min_d;
-
-
-	 function get_sec_d (x) {
-		if(Math.floor(x) >= 60){
-			
-			for (var i = 1; i<=60; i++){
-				if(Math.floor(x)>=(60*i) && Math.floor(x)<(60*(i+1))) {
-					sec_d = Math.floor(x) - (60*i);
-					sec_d = sec_d <10 ? '0'+sec_d:sec_d;
-				}
-			}
-		}else{
-		 	sec_d = (isNaN(duration) === true)? '0':
-		 	Math.floor(x);
-		 	sec_d = sec_d <10 ? '0'+sec_d:sec_d;
-		 }
-	} 
-
-	// define seconds duration
-	
-	get_sec_d (duration);
-
-	// change duration DOM
-	durTime.innerHTML = min_d +':'+ sec_d;
-		
+$('play').onclick = () => (audio.paused ? audio.play() : audio.pause());
+$('prev').onclick = () => cambiar(-1);
+$('next').onclick = () => cambiar(1);
+audio.onpause = () => setPlaying(false);
+audio.onplay = () => {
+  setPlaying(true);
+  if (!contada) { current.reproducciones++; contada = true; pintarLista(); }
 };
-// Event listeners
-playBtn.addEventListener('click', () => {
-  const isPlaying = musicContainer.classList.contains('play');
+audio.onended = () => cambiar(1);
+audio.ontimeupdate = () => {
+  $('progress').style.width = `${(audio.currentTime / audio.duration) * 100 || 0}%`;
+  $('currTime').textContent = formato(audio.currentTime);
+  $('durTime').textContent = formato(audio.duration || 0);
+};
+$('progress-container').onclick = function (e) {
+  if (audio.duration) audio.currentTime = (e.offsetX / this.clientWidth) * audio.duration;
+};
 
-  if (isPlaying) {
-    pauseSong();
-  } else {
-    playSong();
-  }
-});
+for (const boton of document.querySelectorAll('[data-sort]')) {
+  boton.onclick = () => {
+    bubbleSort(songs, boton.dataset.sort);
+    pintarLista();
+  };
+}
 
-// Change song.,
-prevBtn.addEventListener('click', prevSong);
-nextBtn.addEventListener('click', nextSong);
+$('search').oninput = () => pintarLista();
 
-// Time/song update
-audio.addEventListener('timeupdate', updateProgress);
+// Lee la duración real de cada canción
+for (const song of songs) {
+  const temp = new Audio(`music/${song.titulo}.mp3`);
+  temp.onloadedmetadata = () => { song.duracion = temp.duration; pintarLista(); };
+}
 
-// Click on progress bar
-progressContainer.addEventListener('click', setProgress);
-
-// Song ends
-audio.addEventListener('ended', nextSong);
-
-// Time of song
-audio.addEventListener('timeupdate',DurTime);
-
+load(current);
