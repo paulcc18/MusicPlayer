@@ -11,7 +11,7 @@ const cover = document.getElementById('cover');
 const currTime = document.querySelector('#currTime');
 const durTime = document.querySelector('#durTime');
 
-const songs = ['hey JUDE ', '500 days on summer', 'Nayim ukulele'];
+const songs = ['hey JUDE ', '500 days on summer', 'ukulele'];
 
 // Keep track of song
 let songIndex = 2;
