@@ -81,4 +81,5 @@ for (const song of songs) {
   temp.onloadedmetadata = () => { song.duracion = temp.duration; pintarLista(); };
 }
 
+
 load(current);
