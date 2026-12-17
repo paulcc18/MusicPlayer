@@ -174,3 +174,25 @@ section p { font-size: 14px; line-height: 1.5; margin: 4px 0 10px; }
 #output { min-height: 60px; line-height: 1.6; }
 #search { width: 100%; margin-bottom: 12px; }
 #total { text-align: center; font-size: 13px; margin-bottom: 0; }
+// fondo
+body {
+  background:
+    radial-gradient(ellipse at top left, #30205c, transparent 50%),
+    radial-gradient(ellipse at bottom right, #152f50, transparent 50%),
+    #0f111a;
+
+  background-attachment: fixed;
+}
+
+h1 {
+  color: #f2f0ff;
+}
+
+.music-container {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.music-info {
+  background-color: #e8e5f2;
+  color: #242035;
+}
