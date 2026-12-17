@@ -433,12 +433,4 @@ function ejecutarBenchmark() {
   }, 30);
 }
 
-benchBtn.addEventListener('click', ejecutarBenchmark);
 
-/* ------------------------------------------------------------------ */
-/* Inicialización (al final, cuando todo lo anterior ya está definido) */
-/* ------------------------------------------------------------------ */
-
-renderTelemetriaInicial();
-loadSong(cola[songIndex]); // también dibuja la lista
-actualizarTotales();
