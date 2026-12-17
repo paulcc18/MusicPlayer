@@ -1,5 +1,4 @@
 
-
 // Bubble Sort con salida temprana: mejor caso O(n), peor O(n²)
 function bubbleSort(lista, clave) {
   let comparaciones = 0, intercambios = 0;
