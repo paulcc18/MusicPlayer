@@ -49,14 +49,6 @@ music-player/
 ├── music/           # Audio files (.mp3)
 └── images/          # Album covers (.jpg)
 ```
-
----
-
-## 🚀 How to Run
-
-Open `index.html` in a browser (internet is needed for icons and fonts).
-To add a song, put `name.mp3` in `music/`, `name.jpg` in `images/`, and add `'name'` to the `songs` list in `script.js`.
-
 ---
 
 ## 👥 Team Members
