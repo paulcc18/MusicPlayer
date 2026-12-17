@@ -1,111 +1,178 @@
-const $ = (id) => document.getElementById(id);
-const audio = $('audio');
-const contenedor = $('music-container');
+const musicContainer = document.getElementById('music-container');
+const playBtn = document.getElementById('play');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
 
-const songs = ['hey', 'summer', 'ukulele'].map((t) => ({ titulo: t, duracion: 0, reproducciones: 0 }));
+const audio = document.getElementById('audio');
+const progress = document.getElementById('progress');
+const progressContainer = document.getElementById('progress-container');
+const title = document.getElementById('title');
+const cover = document.getElementById('cover');
+const currTime = document.querySelector('#currTime');
+const durTime = document.querySelector('#durTime');
+
+// Song titles.a
+const songs = ['hey', 'summer', 'ukulele'];
+
+// Keep track of song
 let songIndex = 2;
 
+// .Initially load song details into DOM
+loadSong(songs[songIndex]);
+
+// Update song details
 function loadSong(song) {
-  $('title').textContent = song.titulo;
-  audio.src = `music/${song.titulo}.mp3`;
-  $('cover').src = `images/${song.titulo}.jpg`;
+  title.innerText = song;
+  audio.src = `music/${song}.mp3`;
+  cover.src = `images/${song}.jpg`;
 }
 
-function setPlaying(activo) {
-  contenedor.classList.toggle('play', activo);
-  $('play').querySelector('i').className = activo ? 'fas fa-pause' : 'fas fa-play';
-}
-
+// Play song.,,,,,
 function playSong() {
-  setPlaying(true);
+  musicContainer.classList.add('play');
+  playBtn.querySelector('i.fas').classList.remove('fa-play');
+  playBtn.querySelector('i.fas').classList.add('fa-pause');
+
   audio.play();
 }
 
+// Pause song.
 function pauseSong() {
-  setPlaying(false);
+  musicContainer.classList.remove('play');
+  playBtn.querySelector('i.fas').classList.add('fa-play');
+  playBtn.querySelector('i.fas').classList.remove('fa-pause');
+
   audio.pause();
 }
 
-// paso = 1 (siguiente) o -1 (anterior); el módulo hace la lista circular
-function cambiar(paso) {
-  songIndex = (songIndex + paso + songs.length) % songs.length;
+// Previous song
+function prevSong() {
+  songIndex--;
+
+  if (songIndex < 0) {
+    songIndex = songs.length - 1;
+  }
+
   loadSong(songs[songIndex]);
+
   playSong();
 }
 
-function formato(seg) {
-  if (!Number.isFinite(seg)) return '00:00';
-  const m = String(Math.floor(seg / 60)).padStart(2, '0');
-  const s = String(Math.floor(seg % 60)).padStart(2, '0');
-  return `${m}:${s}`;
-}
+// Next song
+function nextSong() {
+  songIndex++;
 
-function pintarLista() {
-  $('lista').innerHTML = '';
-  for (const s of songs) {
-    const li = document.createElement('li');
-    li.textContent = `${s.titulo} · ${formato(s.duracion)} · ${s.reproducciones} reproducciones`;
-    $('lista').appendChild(li);
+  if (songIndex > songs.length - 1) {
+    songIndex = 0;
   }
-  $('total').textContent =
-    `Total iterativo: ${formato(totalIterativo(songs))} | recursivo: ${formato(totalRecursivo(songs))}`;
+
+  loadSong(songs[songIndex]);
+
+  playSong();
 }
 
-function ordenar(clave) {
-  const actual = songs[songIndex].titulo;
-  const { resultado, ms } = medir(() => bubbleSort(songs, clave));
-  songIndex = buscarIterativo(songs, actual); // la canción actual cambió de posición
-  $('metricas').textContent =
-    `Comparaciones: ${resultado.comparaciones} | Intercambios: ${resultado.intercambios} | ${ms} ms`;
-  pintarLista();
+// Update progress bar......
+function updateProgress(e) {
+  const { duration, currentTime } = e.srcElement;
+  const progressPercent = (currentTime / duration) * 100;
+  progress.style.width = `${progressPercent}%`;
 }
 
-function buscar() {
-  const texto = $('busqueda').value.trim().toLowerCase();
-  const it = medir(() => buscarIterativo(songs, texto));
-  const rec = medir(() => buscarRecursivo(songs, texto));
-  $('metricas').textContent =
-    `Iterativa: índice ${it.resultado} (${it.ms} ms) | Recursiva: índice ${rec.resultado} (${rec.ms} ms)`;
+// Set progress bar
+function setProgress(e) {
+  const width = this.clientWidth;
+  const clickX = e.offsetX;
+  const duration = audio.duration;
+
+  audio.currentTime = (clickX / width) * duration;
 }
 
-// Prueba con datos grandes para ver el crecimiento O(n²)
-function benchmark() {
-  let texto = '';
-  for (const n of [1000, 2000, 4000]) {
-    const datos = Array.from({ length: n }, () => ({ duracion: Math.random() }));
-    const { resultado, ms } = medir(() => bubbleSort(datos, 'duracion'));
-    texto += `n=${n}: ${resultado.comparaciones} comparaciones, ${ms} ms. `;
-  }
-  $('metricas').textContent = texto;
-}
+//get duration & currentTime for Time of song
+function DurTime (e) {
+	const {duration,currentTime} = e.srcElement;
+	var sec;
+	var sec_d;
 
-$('play').addEventListener('click', () => (audio.paused ? playSong() : pauseSong()));
-$('prev').addEventListener('click', () => cambiar(-1));
-$('next').addEventListener('click', () => cambiar(1));
-audio.addEventListener('ended', () => cambiar(1));
-audio.addEventListener('play', () => {
-  if (audio.currentTime === 0) {
-    songs[songIndex].reproducciones++;
-    pintarLista();
+	// define minutes currentTime
+	let min = (currentTime==null)? 0:
+	 Math.floor(currentTime/60);
+	 min = min <10 ? '0'+min:min;
+
+	// define seconds currentTime
+	function get_sec (x) {
+		if(Math.floor(x) >= 60){
+			
+			for (var i = 1; i<=60; i++){
+				if(Math.floor(x)>=(60*i) && Math.floor(x)<(60*(i+1))) {
+					sec = Math.floor(x) - (60*i);
+					sec = sec <10 ? '0'+sec:sec;
+				}
+			}
+		}else{
+		 	sec = Math.floor(x);
+		 	sec = sec <10 ? '0'+sec:sec;
+		 }
+	} 
+
+	get_sec (currentTime,sec);
+
+	// change currentTime DOM
+	currTime.innerHTML = min +':'+ sec;
+
+	// define minutes duration
+	let min_d = (isNaN(duration) === true)? '0':
+		Math.floor(duration/60);
+	 min_d = min_d <10 ? '0'+min_d:min_d;
+
+
+	 function get_sec_d (x) {
+		if(Math.floor(x) >= 60){
+			
+			for (var i = 1; i<=60; i++){
+				if(Math.floor(x)>=(60*i) && Math.floor(x)<(60*(i+1))) {
+					sec_d = Math.floor(x) - (60*i);
+					sec_d = sec_d <10 ? '0'+sec_d:sec_d;
+				}
+			}
+		}else{
+		 	sec_d = (isNaN(duration) === true)? '0':
+		 	Math.floor(x);
+		 	sec_d = sec_d <10 ? '0'+sec_d:sec_d;
+		 }
+	} 
+
+	// define seconds duration
+	
+	get_sec_d (duration);
+
+	// change duration DOM
+	durTime.innerHTML = min_d +':'+ sec_d;
+		
+};
+// Event listeners
+playBtn.addEventListener('click', () => {
+  const isPlaying = musicContainer.classList.contains('play');
+
+  if (isPlaying) {
+    pauseSong();
+  } else {
+    playSong();
   }
 });
-audio.addEventListener('timeupdate', () => {
-  $('progress').style.width = `${(audio.currentTime / audio.duration) * 100 || 0}%`;
-  $('currTime').textContent = formato(audio.currentTime);
-});
-audio.addEventListener('loadedmetadata', () => ($('durTime').textContent = formato(audio.duration)));
-$('progress-container').addEventListener('click', function (e) {
-  if (audio.duration) audio.currentTime = (e.offsetX / this.clientWidth) * audio.duration;
-});
 
-// Lee la duración real de cada archivo
-for (const song of songs) {
-  const a = new Audio(`music/${song.titulo}.mp3`);
-  a.addEventListener('loadedmetadata', () => {
-    song.duracion = a.duration;
-    pintarLista();
-  });
-}
+// Change song.,
+prevBtn.addEventListener('click', prevSong);
+nextBtn.addEventListener('click', nextSong);
 
-loadSong(songs[songIndex]);
-pintarLista();
+// Time/song update
+audio.addEventListener('timeupdate', updateProgress);
+
+// Click on progress bar
+progressContainer.addEventListener('click', setProgress);
+
+// Song ends
+audio.addEventListener('ended', nextSong);
+
+// Time of song
+audio.addEventListener('timeupdate',DurTime);
+
