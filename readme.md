@@ -1,49 +1,61 @@
-<img src="[imagenes/diagrama.png](https://aka-cdn.uce.edu.ec/ares/tmp/logo_load.png)" width="500">
+<img src="https://aka-cdn.uce.edu.ec/ares/tmp/logo_load.png" width="500" alt="Logo">
 
-# 🎵 Music Player with Algorithm Analysis
+# 🎵 Music Player with Algorithms
 
-Practical implementation of algorithm design and analysis fundamentals integrated into a functional web music player (HTML5, CSS3, and JavaScript).
+A web music player built with HTML5, CSS3 and JavaScript that applies algorithm design fundamentals. Playlist sorting and total duration use our own implementations.
 
-This project replaces native language methods with custom implementations from scratch to manage playlists, compute statistics, and empirically measure computational efficiency in real time.
-
----
-
-## 🎯 Academic Objectives & Implemented Topics
-
-1. **Sorting Algorithms (****`Bubble Sort`****)**
-   - **Application:** Dynamic sorting of the playback queue by track title (A–Z), duration, or play count.
-   - **Implementation:** Optimized version featuring an early-exit swap flag (`swapped`) to achieve linear time complexity in the best-case scenario.
-2. **Recursion vs. Iteration**
-   - **Application:** Calculating total playlist duration and performing sequential track searches within the catalog.
-   - **Implementation:** Dual implementation of each routine (iterative approach using `for`/`while` loops vs. recursive approach with base case and recursive step) to contrast code clarity and Call Stack memory usage.
-3. **Algorithmic Complexity (Asymptotic Big (O) Notation)**
-   - **Application:** Live telemetry and performance metrics panel built into the UI and browser console.
-   - **Implementation:** Code instrumentation with elementary operation counters (comparisons and swaps) and execution timers (`performance.now()`) to validate theoretical complexity against empirical behavior.
+Based on the [Music Player by Brad Traversy](https://github.com/bradtraversy/vanillawebprojects/tree/master/music-player). We added the playlist, sorting, search box, algorithms and a new design.
 
 ---
 
-## 📊 Computational Complexity Summary
+## ✨ Features
 
-| Feature | Algorithm / Approach | Time (Best Case) | Time (Worst Case) | Auxiliary Space |
+- Play, pause, previous, next and clickable progress bar.
+- Playlist with duration and play count (play counts reset when the page reloads).
+- Sort by title (A–Z), duration (shortest first) or plays (least played first).
+- Search box that filters the list as you type.
+- Total playlist duration.
+
+---
+
+## 🎯 Implemented Topics
+
+1. **Bubble Sort:** sorts the playlist without `.sort()`. A `swapped` flag stops early when the list is already sorted.
+2. **Recursion vs. iteration:** `algoritmos.js` includes both versions of total duration and linear search. The app shows the total using the recursive version and uses the iterative search to change songs. The search box uses a loop with the native `includes()` method.
+3. **Big O notation:** complexity of each algorithm is summarized below.
+
+---
+
+## 📊 Computational Complexity
+
+| Feature | Approach | Best Case | Worst Case | Auxiliary Space |
 | --- | --- | --- | --- | --- |
-| **Sort Playlist** | Bubble Sort (Optimized) | $O(n)$ | $O(n^2)$ | $O(1)$ |
-| **Total Duration** | Iterative (`for`) | $O(n)$ | $O(n)$ | $O(1)$ |
-| **Total Duration** | Recursive | $O(n)$ | $O(n)$ | $O(n)$ |
-| **Track Search** | Linear (Iterative / Recursive) | $O(1)$ | $O(n)$ | $O(1)$ / $O(n)$ |
+| Sort playlist | Bubble Sort (optimized) | O(n) | O(n²) | O(1) |
+| Total duration | Iterative | O(n) | O(n) | O(1) |
+| Total duration | Recursive | O(n) | O(n) | O(n) |
+| Linear search | Iterative | O(1) | O(n) | O(1) |
+| Linear search | Recursive | O(1) | O(n) | O(n) |
 
 ---
 
 ## 📂 Project Structure
 
-text
-
 ```text
-├── index.html          # Player interface structure and metrics dashboard
-├── style.css           # Visual styling and responsive layout
-├── script.js           # HTML5 Audio controller (Play, Pause, Next, Prev, progress bar)
-├── algoritmos.js       # Core module with custom algorithm implementations and counters
-└── assets/             # Audio files (.mp3) and album cover artwork
+music-player/
+├── index.html       # Player and playlist
+├── style.css        # Visual design
+├── script.js        # Audio controls, playlist and search
+├── algoritmos.js    # Bubble Sort, recursion and linear search
+├── music/           # Audio files (.mp3)
+└── images/          # Album covers (.jpg)
 ```
+
+---
+
+## 🚀 How to Run
+
+Open `index.html` in a browser (internet is needed for icons and fonts).
+To add a song, put `name.mp3` in `music/`, `name.jpg` in `images/`, and add `'name'` to the `songs` list in `script.js`.
 
 ---
 
