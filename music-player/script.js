@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const audio = $('audio'), card = $('music-container');
 
-const songs = ['hey', 'summer', 'ukulele'].map((titulo) => ({ titulo, duracion: 0, reproducciones: 0 }));
+const songs = ['hey', 'summer', 'ukulele', 'Aquél Viejo Motel'].map((titulo) => ({ titulo, duracion: 0, reproducciones: 0 }));
 let current = songs[2];
 let contada = false;
 
