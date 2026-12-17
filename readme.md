@@ -1,5 +1,4 @@
-![Diagrama del proyecto](<img width="1058" height="828" alt="image" src="https://github.com/user-attachments/assets/724df223-f87a-489f-9c27-db59434fce94" />
-)
+<img src="[imagenes/diagrama.png](https://aka-cdn.uce.edu.ec/ares/tmp/logo_load.png)" width="500">
 
 # 🎵 Music Player with Algorithm Analysis
 
