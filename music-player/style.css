@@ -140,3 +140,37 @@ body {
   width: 0%;
   transition: width 0.1s linear;
 }
+
+/* Diseño del panel */
+body { height: auto; min-height: 100vh; justify-content: flex-start; padding: 20px; background-attachment: fixed; color: #4a3b47; }
+h1 { margin-bottom: 0; }
+.music-container { margin: 100px 0 30px; }
+.action-btn { color: #c9a9bb; transition: transform .2s, color .2s; }
+.action-btn.action-btn-big { color: #fe8daa; }
+.action-btn:hover { color: #e8557d; transform: scale(1.2); }
+button:focus-visible, input:focus-visible { outline: 3px solid #e8557d; }
+.time { display: flex; justify-content: space-between; font-size: 12px; }
+.panel { width: 100%; max-width: 440px; background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 20px 20px rgba(252,169,169,.4); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.chip { border: 0; border-radius: 30px; padding: 9px 16px; background: #ffe3ea; color: #a82f55; font: inherit; cursor: pointer; transition: background .2s, transform .2s; }
+.chip:hover { background: #fe8daa; color: #3d1020; transform: translateY(-2px); }
+#list { list-style: none; padding: 0; }
+#list li { display: flex; justify-content: space-between; gap: 8px; padding: 12px; margin-bottom: 6px; border-radius: 12px; background: #fff6f8; cursor: pointer; }
+#list li:hover { background: #ffe3ea; }
+#list li.active { background: #fe8daa; color: #3d1020; font-weight: bold; }
+#search { flex: 1; min-width: 0; border: 2px solid #ffe3ea; border-radius: 30px; padding: 8px 14px; font: inherit; }
+#output { background: #fff6f8; border-radius: 12px; padding: 12px; white-space: pre-line; margin: 0; }
+
+/* Acabado */
+body { background-image: linear-gradient(160deg, #ffd6e4, #eadcff 55%, #d9f0ff); }
+h1 { color: #7a2853; }
+.panel { max-width: 500px; }
+section { border-bottom: 2px dashed #ffd6e4; margin-bottom: 14px; }
+h2 { font-size: 18px; color: #7a2853; margin: 0 0 4px; }
+section p { font-size: 14px; line-height: 1.5; margin: 4px 0 10px; }
+.chip { background: linear-gradient(135deg, #ffd6e4, #eadcff); color: #5c1d40; }
+.chip:hover { background: #fe8daa; }
+.chip:active { transform: scale(.95); }
+#output { min-height: 60px; line-height: 1.6; }
+#search { width: 100%; margin-bottom: 12px; }
+#total { text-align: center; font-size: 13px; margin-bottom: 0; }
