@@ -156,7 +156,6 @@ function bubbleSort(tracks, criterio, ascendente) {
       }
     }
 
-    // Si en una pasada completa no se intercambió nada, ya está ordenado.
     if (!huboIntercambio) break;
   }
 
@@ -167,7 +166,6 @@ function bubbleSort(tracks, criterio, ascendente) {
 /* 2. Duración total: iterativo vs recursivo                           */
 /* ------------------------------------------------------------------ */
 
-/** Iterativo: un solo marco de pila. Tiempo O(n), espacio O(1). */
 function duracionTotalIterativa(tracks) {
   let total = 0;
   for (let i = 0; i < tracks.length; i++) {
@@ -200,7 +198,6 @@ function duracionTotalRecursiva(tracks, i, profundidad) {
 /* 3. Búsqueda secuencial: iterativa vs recursiva                      */
 /* ------------------------------------------------------------------ */
 
-/** Devuelve true si `texto` contiene `fragmento` (sin distinguir mayúsculas). */
 function contiene(texto, fragmento) {
   const t = aMinusculas(texto);
   const f = aMinusculas(fragmento);
@@ -256,11 +253,6 @@ function buscarRecursiva(tracks, consulta, i, profundidad) {
 /* Datos sintéticos para el benchmark                                  */
 /* ------------------------------------------------------------------ */
 
-/**
- * Genera n tracks sintéticos en tres escenarios:
- *  - 'ordenado':  ya ordenado por duración   -> mejor caso de Bubble Sort
- *  - 'inverso':   orden descendente           -> peor caso de Bubble Sort
- *  - 'aleatorio': orden aleatorio             -> caso promedio
  */
 function generarTracks(n, escenario) {
   const tracks = [];
@@ -281,7 +273,6 @@ function generarTracks(n, escenario) {
   return tracks;
 }
 
-/* Exportación opcional para pruebas en Node (no afecta al navegador). */
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     contadores,
