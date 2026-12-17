@@ -15,6 +15,7 @@ Based on the [Music Player by Brad Traversy](https://github.com/bradtraversy/van
 - Sort by title (A–Z), duration (shortest first) or plays (least played first).
 - Search box that filters the list as you type.
 - Total playlist duration.
+- Keyboard shortcut (`Space`) to toggle play/pause outside the search input.
 
 ---
 
@@ -23,6 +24,7 @@ Based on the [Music Player by Brad Traversy](https://github.com/bradtraversy/van
 1. **Bubble Sort:** sorts the playlist without `.sort()`. A `swapped` flag stops early when the list is already sorted.
 2. **Recursion vs. iteration:** `algoritmos.js` includes both versions of total duration and linear search. The app shows the total using the recursive version and uses the iterative search to change songs. The search box uses a loop with the native `includes()` method.
 3. **Big O notation:** complexity of each algorithm is summarized below.
+4. **Execution timing:** `algoritmos.js` includes a `medir()` helper using `performance.now()` to benchmark function execution time in milliseconds.
 
 ---
 
@@ -48,6 +50,7 @@ music-player/
 ├── algoritmos.js    # Bubble Sort, recursion and linear search
 ├── music/           # Audio files (.mp3)
 └── images/          # Album covers (.jpg)
+
 ```
 ---
 
