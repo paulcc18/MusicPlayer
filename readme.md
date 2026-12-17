@@ -1,3 +1,4 @@
+![Diagrama del proyecto](imagenes/[diagrama.png](https://aka-cdn.uce.edu.ec/ares/tmp/logo_load.png))
 
 # 🎵 Music Player with Algorithm Analysis
 
