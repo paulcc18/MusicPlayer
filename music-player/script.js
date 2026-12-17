@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const audio = $('audio'), card = $('music-container');
 
-const songs = ['hey', 'summer', 'ukulele', 'Aquél Viejo Motel'].map((titulo) => ({ titulo, duracion: 0, reproducciones: 0 }));
+const songs = ['hey', 'summer', 'ukulele', 'Aquél Viejo Motel', 'Benzi Box - DANGERDOOM', 'Doomsday - MF DOOM', 'Hit Em Up -2Pac', 'No podemos ser amigos - Alvaro Diaz', 'Otro Atardecer - Bad Bunny', 'Quiero Morir en Tu Piel - Willie Gonzalez', 'Zamba Surreal - Guardarraya'].map((titulo) => ({ titulo, duracion: 0, reproducciones: 0 }));
 let current = songs[2];
 let contada = false;
 
