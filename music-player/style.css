@@ -174,7 +174,7 @@ section p { font-size: 14px; line-height: 1.5; margin: 4px 0 10px; }
 #output { min-height: 60px; line-height: 1.6; }
 #search { width: 100%; margin-bottom: 12px; }
 #total { text-align: center; font-size: 13px; margin-bottom: 0; }
-// fondo
+
 body {
   background:
     radial-gradient(ellipse at top left, #30205c, transparent 50%),
@@ -195,4 +195,417 @@ h1 {
 .music-info {
   background-color: #e8e5f2;
   color: #242035;
+}
+/* Fondo moderno */
+
+body {
+  background:
+    radial-gradient(ellipse at top left, #30205c, transparent 50%),
+    radial-gradient(ellipse at bottom right, #152f50, transparent 50%),
+    #0f111a;
+
+  background-attachment: fixed;
+
+  min-height: 100vh;
+  height: auto;
+  justify-content: flex-start;
+  padding: 30px 15px;
+}
+
+h1 {
+  color: #ffffff;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+
+/* Tarjeta del reproductor */
+
+.music-container {
+  background: #1c1e2c;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+
+  width: 100%;
+  max-width: 420px;
+
+  padding: 25px;
+  margin: 20px 0;
+
+  border: 1px solid #343648;
+  border-radius: 25px;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Portada de la canción */
+
+.img-container {
+  order: 1;
+  position: relative;
+  width: 100%;
+}
+
+.img-container::after {
+  display: none;
+}
+
+.img-container img {
+  position: static;
+
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+
+  object-fit: cover;
+  border-radius: 18px;
+
+  animation: none;
+}
+
+/* Información de la canción */
+
+.music-info {
+  order: 2;
+
+  position: static;
+  width: 100%;
+  padding: 0;
+
+  background: transparent;
+
+  color: #ffffff;
+
+  opacity: 1;
+  transform: none;
+}
+
+.music-container.play .music-info {
+  transform: none;
+  opacity: 1;
+}
+
+.music-info h4 {
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+/* Barra de progreso */
+
+.progress-container {
+  background-color: #414353;
+  height: 5px;
+  border-radius: 10px;
+}
+
+.progress {
+  background-color: #9d7bff;
+  border-radius: 10px;
+}
+
+/* Controles */
+
+.navigation {
+  order: 3;
+
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 15px;
+}
+
+.action-btn {
+  background-color: transparent;
+  color: #b5b6c9;
+
+  border-radius: 50%;
+  margin: 0;
+
+  width: 45px;
+  height: 45px;
+
+  font-size: 20px;
+
+  transition: 0.2s ease;
+}
+
+.action-btn:hover {
+  background-color: #343648;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Botón principal de reproducción */
+
+.action-btn.action-btn-big {
+  background: linear-gradient(135deg, #a78bfa, #7957ed);
+
+  color: white;
+
+  width: 65px;
+  height: 65px;
+
+  font-size: 25px;
+
+  border-radius: 50%;
+
+  box-shadow: 0 5px 20px #7957ed60;
+}
+
+.action-btn.action-btn-big:hover {
+  background: #9d7bff;
+}
+
+.action-btn:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 4px;
+}
+/* ========================================
+   ENCABEZADO
+======================================== */
+
+.app-header {
+  width: 100%;
+  max-width: 1100px;
+  margin-bottom: 25px;
+}
+
+.app-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 0;
+  color: #ffffff;
+  font-size: 30px;
+}
+
+.app-header i {
+  color: #9d7bff;
+}
+
+
+/* ========================================
+   DISTRIBUCIÓN PRINCIPAL
+======================================== */
+
+.music-layout {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+
+  gap: 25px;
+
+  width: 100%;
+  max-width: 1100px;
+
+  align-items: start;
+}
+
+.music-layout .music-container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+
+/* ========================================
+   PANEL DE CANCIONES
+======================================== */
+
+.music-layout .panel {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  background-color: #1c1e2c;
+  color: #ffffff;
+
+  margin: 0;
+  padding: 25px;
+
+  border: 1px solid #343648;
+  border-radius: 25px;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 23px;
+
+  margin: 0 0 22px;
+}
+
+.panel h2 i {
+  color: #9d7bff;
+}
+
+
+/* ========================================
+   BUSCADOR
+======================================== */
+
+#search {
+  width: 100%;
+
+  background-color: #11131e;
+  color: #ffffff;
+
+  padding: 14px 18px;
+
+  border: 1px solid #343648;
+  border-radius: 12px;
+
+  font-size: 15px;
+
+  outline: none;
+}
+
+#search::placeholder {
+  color: #9092a8;
+}
+
+#search:focus {
+  border-color: #9d7bff;
+  box-shadow: 0 0 10px #9d7bff30;
+}
+
+
+/* ========================================
+   BOTONES DE ORDENAMIENTO
+======================================== */
+
+.panel .row {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin: 20px 0;
+}
+
+.panel .chip {
+  background: #2b2d40;
+
+  color: #d9d9e8;
+
+  border: 1px solid #41435a;
+  border-radius: 10px;
+
+  padding: 10px 15px;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.panel .chip i {
+  margin-right: 5px;
+}
+
+.panel .chip:hover {
+  background: #7957ed;
+  color: white;
+  border-color: #7957ed;
+
+  transform: translateY(-2px);
+}
+
+.panel .chip.active {
+  background: #7957ed;
+  color: white;
+}
+
+
+/* ========================================
+   LISTA DE CANCIONES
+======================================== */
+
+#list {
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+}
+
+#list li {
+  background-color: #26283a;
+  color: #e8e8f3;
+
+  padding: 16px;
+  margin-bottom: 10px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+#list li:hover {
+  background-color: #34364c;
+  border-color: #9d7bff;
+
+  transform: translateX(4px);
+}
+
+#list li.active {
+  background-color: #3b2c5c;
+  color: #d5c5ff;
+  border-color: #9d7bff;
+}
+
+
+/* ========================================
+   DURACIÓN TOTAL
+======================================== */
+
+#total {
+  color: #b49aff;
+
+  background-color: #11131e;
+
+  border-radius: 12px;
+
+  padding: 15px;
+  margin-top: 20px;
+
+  font-weight: bold;
+}
+
+.time {
+  display: flex;
+  justify-content: space-between;
+  color: #a6a6b8;
+  font-size: 12px;
+}
+
+
+/* ========================================
+   DISEÑO RESPONSIVE
+======================================== */
+
+@media (max-width: 800px) {
+
+  .music-layout {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+  }
+
+  .app-header {
+    max-width: 500px;
+  }
+
+  .music-layout .panel {
+    padding: 20px;
+  }
+
 }
