@@ -15,7 +15,7 @@ This project replaces native language methods with custom implementations from s
 2. **Recursion vs. Iteration**
    - **Application:** Calculating total playlist duration and performing sequential track searches within the catalog.
    - **Implementation:** Dual implementation of each routine (iterative approach using `for`/`while` loops vs. recursive approach with base case and recursive step) to contrast code clarity and Call Stack memory usage.
-3. **Algorithmic Complexity (Asymptotic Big-****$O$****Notation)**
+3. **Algorithmic Complexity (Asymptotic Big (O) Notation)**
    - **Application:** Live telemetry and performance metrics panel built into the UI and browser console.
    - **Implementation:** Code instrumentation with elementary operation counters (comparisons and swaps) and execution timers (`performance.now()`) to validate theoretical complexity against empirical behavior.
 
