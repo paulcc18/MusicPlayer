@@ -77,3 +77,4 @@ for (const song of songs) {
 }
 
 load(current);
+
