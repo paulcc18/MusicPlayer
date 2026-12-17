@@ -70,7 +70,7 @@ for (const boton of document.querySelectorAll('[data-sort]')) {
 
 $('search').oninput = () => pintarLista();
 
-// Lee la duración real de cada canción
+// Duracion de cada cancion 
 for (const song of songs) {
   const temp = new Audio(`music/${song.titulo}.mp3`);
   temp.onloadedmetadata = () => { song.duracion = temp.duration; pintarLista(); };
