@@ -34,15 +34,20 @@ This project replaces native language methods with custom implementations from s
 
 ## 📂 Project Structure
 
-text
-
-```text
-├── index.html          # Player interface structure and metrics dashboard
-├── style.css           # Visual styling and responsive layout
-├── script.js           # HTML5 Audio controller (Play, Pause, Next, Prev, progress bar)
-├── algoritmos.js       # Core module with custom algorithm implementations and counters
-└── assets/             # Audio files (.mp3) and album cover artwork
 ```
+├── readme.md               # Project documentation
+└── music-player/
+    ├── index.html          # Player interface, playlist and metrics dashboard
+    ├── style.css           # Visual styling and responsive layout
+    ├── script.js           # HTML5 Audio controller (Play, Pause, Next, Prev, progress bar),
+    │                       # playback queue, sorting/search UI and benchmark
+    ├── algoritmos.js       # Core module with custom algorithm implementations and counters
+    ├── readme.md           # Original player specification
+    ├── images/             # Album cover artwork (.jpg)
+    └── music/              # Audio files (.mp3)
+```
+
+To run it, open `music-player/index.html` in a browser (no build step or dependencies required).
 
 ---
 

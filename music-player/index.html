@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,18 +28,138 @@
         <img src="images/ukulele.jpg" alt="music-cover" id="cover" />
       </div>
       <div class="navigation">
-        <button id="prev" class="action-btn">
+        <button id="prev" class="action-btn" aria-label="Canción anterior">
           <i class="fas fa-backward"></i>
         </button>
-        <button id="play" class="action-btn action-btn-big">
+        <button id="play" class="action-btn action-btn-big" aria-label="Reproducir o pausar">
           <i class="fas fa-play"></i>
         </button>
-        <button id="next" class="action-btn">
+        <button id="next" class="action-btn" aria-label="Canción siguiente">
           <i class="fas fa-forward"></i>
         </button>
       </div>
     </div>
 
+    <p class="times"><span id="currTime">0:00</span> / <span id="durTime">0:00</span></p>
+
+    <main class="panels">
+      <!-- Lista de reproducción: ordenamiento, búsqueda y duración total -->
+      <section class="panel" aria-labelledby="h-lista">
+        <h2 id="h-lista">Lista de reproducción</h2>
+
+        <div class="toolbar">
+          <label>
+            Ordenar por
+            <select id="sort-criterio">
+              <option value="titulo">Título (A–Z)</option>
+              <option value="duracion">Duración</option>
+              <option value="reproducciones">Reproducciones</option>
+            </select>
+          </label>
+          <button id="sort-dir" class="btn" type="button" aria-label="Cambiar dirección del orden">Ascendente</button>
+          <button id="sort-btn" class="btn btn-primary" type="button">Ordenar</button>
+        </div>
+
+        <ol class="playlist" id="playlist"></ol>
+
+        <div class="toolbar">
+          <label class="grow">
+            Buscar por título
+            <input id="search-input" type="search" placeholder="ej. summer" autocomplete="off" />
+          </label>
+          <button id="search-btn" class="btn btn-primary" type="button">Buscar</button>
+        </div>
+        <p class="status" id="search-status" role="status"></p>
+
+        <dl class="totals">
+          <div>
+            <dt>Duración total (iterativa)</dt>
+            <dd id="total-iter">–</dd>
+          </div>
+          <div>
+            <dt>Duración total (recursiva)</dt>
+            <dd id="total-rec">–</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Telemetría de la última ejecución de cada operación -->
+      <section class="panel" aria-labelledby="h-telemetria">
+        <h2 id="h-telemetria">Telemetría de la última ejecución</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Operación</th>
+                <th scope="col">n</th>
+                <th scope="col">Comparaciones</th>
+                <th scope="col">Intercambios</th>
+                <th scope="col">Llamadas</th>
+                <th scope="col">Prof. pila</th>
+                <th scope="col">Tiempo (ms)</th>
+              </tr>
+            </thead>
+            <tbody id="telemetria-body"></tbody>
+          </table>
+        </div>
+        <p class="note">
+          Los mismos datos se imprimen en la consola del navegador.
+        </p>
+      </section>
+
+      <!-- Benchmark: teoría vs. práctica con datos sintéticos -->
+      <section class="panel panel-wide" aria-labelledby="h-bench">
+        <h2 id="h-bench">Benchmark: teoría contra práctica</h2>
+        <p class="note">
+          Genera listas sintéticas para comprobar que Bubble Sort pasa de
+          O(n) a O(n²) según el orden inicial, y que la recursión consume
+          pila mientras la iteración no.
+        </p>
+        <div class="toolbar">
+          <button id="bench-btn" class="btn btn-primary" type="button">Ejecutar benchmark</button>
+          <span class="status" id="bench-status" role="status"></span>
+        </div>
+
+        <h3>Bubble Sort por tamaño y orden inicial</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">n</th>
+                <th scope="col">Caso</th>
+                <th scope="col">Comparaciones</th>
+                <th scope="col">Esperado</th>
+                <th scope="col">Intercambios</th>
+                <th scope="col">Tiempo (ms)</th>
+              </tr>
+            </thead>
+            <tbody id="bench-sort-body">
+              <tr><td colspan="6" class="empty">Pulsa «Ejecutar benchmark» para generar los datos.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Duración total: iterativa contra recursiva</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">n</th>
+                <th scope="col">Iterativa (ms)</th>
+                <th scope="col">Recursiva (ms)</th>
+                <th scope="col">Prof. pila recursiva</th>
+                <th scope="col">Resultado</th>
+              </tr>
+            </thead>
+            <tbody id="bench-sum-body">
+              <tr><td colspan="5" class="empty">Pulsa «Ejecutar benchmark» para generar los datos.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="algoritmos.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
