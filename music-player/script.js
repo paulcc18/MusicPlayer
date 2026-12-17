@@ -432,5 +432,10 @@ function ejecutarBenchmark() {
     benchBtn.disabled = false;
   }, 30);
 }
+benchBtn.addEventListener('click', ejecutarBenchmark);
+
+renderTelemetriaInicial();
+loadSong(cola[songIndex]); // también dibuja la lista
+actualizarTotales();
 
 
